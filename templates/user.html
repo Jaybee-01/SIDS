@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome — Intrusion Detection System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo">ID</div>
+        <div>
+          <div class="title">Intrusion Detection</div>
+          <div class="small-muted">User Portal</div>
+        </div>
+      </div>
+      <div>
+        <a class="btn ghost" href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </header>
+
+    <main class="card" style="text-align: center; padding: 3rem 2rem; margin-top: 2rem;">
+      <div style="font-size: 3rem; margin-bottom: 1rem;">👋</div>
+      <h2 style="margin: 0 0 0.5rem 0; font-size: 1.8rem;">Welcome back!</h2>
+      <p style="color: var(--muted); font-size: 1.05rem; margin: 0;">You are logged in as <strong>{{ username }}</strong>.</p>
+    </main>
+  </div>
+</body>
+</html>

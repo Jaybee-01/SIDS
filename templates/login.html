@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login — Intrusion Detection System</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="brand">
+          <div class="logo">ID</div>
+          <div>
+            <div class="title">Intrusion Detection</div>
+            <div class="small-muted">Login to monitor alerts</div>
+          </div>
+        </div>
+        <div>
+          <a class="btn ghost" href="{{ url_for('register') }}"
+            >Create account</a
+          >
+        </div>
+      </header>
+
+      <!-- Main login layout -->
+      <main class="card auth-wrap" role="main" aria-labelledby="login-title">
+        <!-- Left side info -->
+        <aside class="auth-left">
+          <div class="auth-card">
+            <h2 id="login-title">Welcome back</h2>
+            <p class="helper">
+              Sign in to your admin or user account to continue. Failed attempts
+              will be logged and alerts shown in the dashboard.
+            </p>
+            <ul class="helper" style="list-style: disc; margin-left: 1rem">
+              <li>Admins see a live alert feed</li>
+              <li>System tracks failed login attempts</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Login form -->
+        <section class="card" aria-label="Login form">
+          <form id="loginForm" method="POST" class="form-grid" novalidate>
+            <!-- Username -->
+            <div class="field">
+              <label class="label" for="username">Username</label>
+              <input
+                id="username"
+                name="username"
+                class="input"
+                type="text"
+                required
+                placeholder="Enter your username"
+                autocomplete="username"
+              />
+            </div>
+
+            <!-- Password -->
+            <div class="field">
+              <label class="label" for="password">Password</label>
+              <div style="display: flex; gap: 0.5rem">
+                <input
+                  id="password"
+                  name="password"
+                  class="input"
+                  type="password"
+                  required
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                />
+                <button
+                  type="button"
+                  id="pwToggle"
+                  class="btn ghost"
+                  aria-label="Toggle password visibility"
+                >
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <!-- Remember / forgot -->
+            <div
+              class="row"
+              style="
+                align-items: center;
+                justify-content: space-between;
+                margin-top: 0.25rem;
+              "
+            >
+              <div class="helper">
+                <label
+                  ><input type="checkbox" name="remember" /> Remember me</label
+                >
+              </div>
+              <div><a class="helper" href="#">Forgot password?</a></div>
+            </div>
+
+            <!-- Submit -->
+            <div
+              style="
+                display: flex;
+                gap: 0.6rem;
+                justify-content: flex-end;
+                margin-top: 0.5rem;
+              "
+            >
+              <button type="submit" class="btn">Sign in</button>
+            </div>
+
+            <div class="helper" style="margin-top: 0.6rem">
+              Tip: backend tracks failed attempts and triggers alerts after
+              threshold.
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // Toggle password visibility
+      const pwToggle = document.getElementById("pwToggle");
+      const pw = document.getElementById("password");
+      pwToggle.addEventListener("click", () => {
+        const isPwd = pw.type === "password";
+        pw.type = isPwd ? "text" : "password";
+        pwToggle.textContent = isPwd ? "Hide" : "Show";
+      });
+
+      // Disable submit to prevent double submit
+      const form = document.getElementById("loginForm");
+      form.addEventListener("submit", () => {
+        form.querySelector('button[type="submit"]').disabled = true;
+      });
+    </script>
+  </body>
+</html>

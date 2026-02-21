@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard — Intrusion Detection System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo">ID</div>
+        <div>
+          <div class="title">Intrusion Detection</div>
+          <div class="small-muted">Admin Dashboard</div>
+        </div>
+      </div>
+      <div>
+        <a class="btn ghost" href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <main class="dashboard">
+      <!-- Recent Login Attempts -->
+      <div class="panel">
+        <h3>Recent Login Attempts</h3>
+        <table id="loginAttemptsTable">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>IP</th>
+              <th>Time</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for log in logs %}
+            <tr>
+              <td>{{ log[1] }}</td>
+              <td>{{ log[2] }}</td>
+              <td>{{ log[3] }}</td>
+              <td>
+                {% if log[4] == 'success' %}
+                  <span class="badge" style="background: #10b981; color:white;">Success</span>
+                {% else %}
+                  <span class="badge" style="background: #ef4444; color:white;">Failed</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Intrusion Alerts -->
+      <div class="panel">
+        <h3>Intrusion Alerts</h3>
+        <div id="alertsContainer">
+          {% for alert in alerts %}
+          <div class="alert-item" style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+            <div class="alert-meta">
+              <div class="dot"></div>
+              <div>
+                <div><strong>{{ alert[1] }}</strong> triggered an alert</div>
+                <div class="alert-ip">{{ alert[3] }}</div>
+                <div class="alert-time">{{ alert[4] }}</div>
+              </div>
+            </div>
+            <form method="POST" action="{{ url_for('delete_alert', alert_id=alert[0]) }}" onsubmit="return confirm('Delete this alert?');" style="margin: 0; flex-shrink: 0;">
+              <button type="submit" class="btn-delete" title="Delete alert">🗑️</button>
+            </form>
+          </div>
+          {% endfor %}
+          {% if alerts|length == 0 %}
+          <p class="helper">No alerts yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Limit the number of login attempts displayed
+    function limitTableRows(tableId, maxRows = 10) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+      const rows = table.querySelectorAll("tbody tr");
+      if (rows.length > maxRows) {
+        for (let i = 0; i < rows.length - maxRows; i++) {
+          table.querySelector("tbody").removeChild(rows[i]);
+        }
+      }
+    }
+
+    // Limit number of alerts displayed
+    function limitAlerts(maxAlerts = 5) {
+      const container = document.getElementById("alertsContainer");
+      const alerts = container.querySelectorAll(".alert-item");
+      if (alerts.length > maxAlerts) {
+        for (let i = 0; i < alerts.length - maxAlerts; i++) {
+          container.removeChild(alerts[i]);
+        }
+      }
+    }
+
+    // Highlight new alerts briefly
+    function animateAlerts() {
+      const alerts = document.querySelectorAll('.alert-item');
+      alerts.forEach((alert) => {
+        alert.style.transition = 'background 0.3s';
+        alert.style.background = 'rgba(239, 68, 68, 0.05)';
+        setTimeout(() => alert.style.background = 'transparent', 1500);
+      });
+    }
+
+    // Call trimming functions on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      limitTableRows("loginAttemptsTable", 20);  // Keep last 10 login attempts
+      limitAlerts(20);                             // Keep last 5 alerts
+      animateAlerts();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register — Intrusion Detection System</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+     
+      <header class="app-header">
+        <div class="brand">
+          <div class="logo">ID</div>
+          <div>
+            <div class="title">Intrusion Detection</div>
+            <div class="small-muted">Create an account</div>
+          </div>
+        </div>
+        <div>
+          <a class="btn ghost" href="{{ url_for('login') }}">Back to login</a>
+        </div>
+      </header>
+
+      <main class="card auth-wrap" role="main" aria-labelledby="register-title">
+        <aside class="auth-left">
+          <div class="auth-card">
+            <h2 id="register-title">Create your account</h2>
+            <p class="helper">
+              Register an account to access the system. Failed login attempts
+              will be logged and monitored for security alerts.
+            </p>
+            <ul class="helper" style="list-style: disc; margin-left: 1rem">
+              <li>Secure password storage</li>
+              <li>Intrusion detection enabled</li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="card" aria-label="Register form">
+          <form id="registerForm" method="POST" class="form-grid" novalidate>
+            <div class="field">
+              <label class="label" for="username">Username</label>
+              <input
+                id="username"
+                name="username"
+                class="input"
+                type="text"
+                required
+                placeholder="Choose a username"
+              />
+            </div>
+
+            <div class="field">
+              <label class="label" for="password">Password</label>
+              <input
+                id="password"
+                name="password"
+                class="input"
+                type="password"
+                required
+                placeholder="Create a strong password"
+              />
+            </div>
+
+            <div class="field">
+              <label class="label" for="confirm_password"
+                >Confirm Password</label
+              >
+              <input
+                id="confirm_password"
+                name="confirm_password"
+                class="input"
+                type="password"
+                required
+                placeholder="Repeat your password"
+              />
+            </div>
+
+            <div
+              style="
+                display: flex;
+                gap: 0.6rem;
+                justify-content: flex-end;
+                margin-top: 0.5rem;
+              "
+            >
+              <button type="submit" class="btn">Register</button>
+            </div>
+
+            <div class="helper" style="margin-top: 0.6rem">
+              Already have an account?
+              <a href="{{ url_for('login') }}">Login here</a>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const form = document.getElementById("registerForm");
+      form.addEventListener("submit", () => {
+        form.querySelector('button[type="submit"]').disabled = true;
+      });
+    </script>
+  </body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register — Intrusion Detection System</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="brand">
+          <div class="logo">ID</div>
+          <div>
+            <div class="title">Intrusion Detection</div>
+            <div class="small-muted">Create an account</div>
+          </div>
+        </div>
+        <div>
+          <a class="btn ghost" href="{{ url_for('login') }}">Back to login</a>
+        </div>
+      </header>
+
+      <!-- Main register layout -->
+      <main class="card auth-wrap" role="main" aria-labelledby="register-title">
+        <!-- Left info -->
+        <aside class="auth-left">
+          <div class="auth-card">
+            <h2 id="register-title">Create your account</h2>
+            <p class="helper">
+              Register an account to access the system. Failed login attempts
+              will be logged and monitored for security alerts.
+            </p>
+            <ul class="helper" style="list-style: disc; margin-left: 1rem">
+              <li>Secure password storage</li>
+              <li>Intrusion detection enabled</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Register form -->
+        <section class="card" aria-label="Register form">
+          <form id="registerForm" method="POST" class="form-grid" novalidate>
+            <!-- Username -->
+            <div class="field">
+              <label class="label" for="username">Username</label>
+              <input
+                id="username"
+                name="username"
+                class="input"
+                type="text"
+                required
+                placeholder="Choose a username"
+              />
+            </div>
+
+            <!-- Password -->
+            <div class="field">
+              <label class="label" for="password">Password</label>
+              <input
+                id="password"
+                name="password"
+                class="input"
+                type="password"
+                required
+                placeholder="Create a strong password"
+              />
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="field">
+              <label class="label" for="confirm_password"
+                >Confirm Password</label
+              >
+              <input
+                id="confirm_password"
+                name="confirm_password"
+                class="input"
+                type="password"
+                required
+                placeholder="Repeat your password"
+              />
+            </div>
+
+            <!-- Role -->
+            <div class="field">
+              <label class="label" for="role">Account Type</label>
+              <select id="role" name="role" class="input">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+
+            <!-- Submit -->
+            <div
+              style="
+                display: flex;
+                gap: 0.6rem;
+                justify-content: flex-end;
+                margin-top: 0.5rem;
+              "
+            >
+              <button type="submit" class="btn">Register</button>
+            </div>
+
+            <div class="helper" style="margin-top: 0.6rem">
+              Already have an account?
+              <a href="{{ url_for('login') }}">Login here</a>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // Prevent double submit
+      const form = document.getElementById("registerForm");
+      form.addEventListener("submit", () => {
+        form.querySelector('button[type="submit"]').disabled = true;
+      });
+    </script>
+  </body>
+</html>
